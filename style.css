@@ -173,6 +173,10 @@ section.block:nth-of-type(even) .r-dot { border-color: var(--bg-alt); }
 .story:hover img { transform: scale(1.05); }
 .story p { padding: 16px 20px; font-size: 16.5px; }
 .more { text-align: right; margin-top: 26px; }
+.story[hidden] { display: none; }
+.story-group { scroll-margin-top: 110px; }
+.story-more { text-align: center; margin-top: 34px; }
+.story-more .btn { background: var(--card); color: var(--main); border: 2px solid var(--main); font-family: inherit; cursor: pointer; }
 .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; flex-direction: column; padding: 20px; cursor: zoom-out; }
 .lightbox.open { display: flex; }
 .lightbox img { max-height: 80vh; border-radius: 12px; }

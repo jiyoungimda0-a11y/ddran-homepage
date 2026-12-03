@@ -145,7 +145,10 @@ const SITE = {
   story: {
     show: true,
     title: "오늘의 풍경",   // 맨 위 메뉴에만 보이는 이름 (화면의 큰 제목은 아래 groups 의 title)
-    // 사진을 더 넣고 싶으면 { photo: "...", text: "..." }, 한 줄을 복사해 붙이세요
+    showCount: 3,           // 반마다 처음에 보이는 사진 수 (나머지 지난 사진은 "더 보기" 안에 들어가요)
+    moreText: "더 보기",    // 사진이 showCount 보다 많아지면 단추가 저절로 나와요
+    // ⭐ 새 사진은 그 반 items 의 맨 윗줄에 { photo: "...", text: "..." }, 를 넣으세요
+    //    맨 위 3줄이 홈페이지에 보이고, 밀려난 사진은 지우지 않아도 "더 보기" 로 들어가요
     // 인스타그램 영상을 붙이려면 video: "릴스·게시물 주소" 를 넣으세요 (누르면 홈페이지 안에서 재생돼요)
     // photo 를 "" 로 비우면 사진 대신 icon 그림이 나와요
     // 예) { photo: "", icon: "🚒", text: "소방의 날, 소방관 선생님께 감사 편지", video: "https://www.instagram.com/reel/DfhLIhghsVf/" },

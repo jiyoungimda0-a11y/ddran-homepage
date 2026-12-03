@@ -109,20 +109,23 @@ if (S.routine.show) sections.push({
   </div></section>`,
 });
 
+// 새 사진 몇 장만 먼저 보여 주고, 지난 사진은 "더 보기" 안에 넣어요
+const storyCount = S.story.showCount || 3;
 if (S.story.show) sections.push({
   id: "story", menu: S.story.title,
   html: `<section class="block" id="story"><div class="wrap">
     ${S.story.groups.map((g) => `<div class="story-group">
     ${head(g.icon, g.title)}
-    <div class="stories">${g.items.map((it) => {
+    <div class="stories">${g.items.map((it, i) => {
       const embed = instaEmbed(it.video);
       const media = it.photo
-        ? `<img src="${esc(it.photo)}" alt="${esc(it.text)}">`
+        ? `<img src="${esc(it.photo)}" alt="${esc(it.text)}"${i >= storyCount ? ' loading="lazy"' : ""}>`
         : `<div class="story-blank">${esc(it.icon || "🎬")}</div>`;
-      return `<div class="story reveal${embed ? " has-video" : ""}" data-src="${esc(it.photo)}" data-text="${esc(it.text)}" data-embed="${esc(embed)}">
+      return `<div class="story reveal${embed ? " has-video" : ""}" data-src="${esc(it.photo)}" data-text="${esc(it.text)}" data-embed="${esc(embed)}"${i >= storyCount ? " hidden" : ""}>
         <div class="story-media">${media}${embed ? `<span class="play" aria-hidden="true">▶</span>` : ""}</div>
         <p>${embed ? `<span class="v-tag">영상</span>` : ""}${esc(it.text)}</p></div>`;
     }).join("")}</div>
+    ${g.items.length > storyCount ? `<div class="story-more"><button class="btn" type="button" aria-expanded="false">${esc(S.story.moreText || "더 보기")} ▾</button></div>` : ""}
     </div>`).join("")}
   </div></section>`,
 });
@@ -317,6 +320,16 @@ if (heroBgs.length > 1) {
     heroBgs[h].classList.add("on");
   }, 6000);
 }
+
+/* 오늘의 풍경 — 더 보기 / 접기 */
+document.querySelectorAll(".story-more button").forEach((btn) => btn.addEventListener("click", () => {
+  const group = btn.closest(".story-group");
+  const open = btn.getAttribute("aria-expanded") !== "true";
+  group.querySelectorAll(".story").forEach((el, i) => { if (i >= storyCount) el.hidden = !open; });
+  btn.setAttribute("aria-expanded", String(open));
+  btn.textContent = open ? "접기 ▴" : `${S.story.moreText || "더 보기"} ▾`;
+  if (!open) group.scrollIntoView({ block: "start" });   // 접으면 그 반 제목으로 돌아가요
+}));
 
 /* 사진·영상 크게 보기 */
 const lb = document.getElementById("lightbox");

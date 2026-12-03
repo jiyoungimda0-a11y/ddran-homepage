@@ -51,11 +51,11 @@ if (S.about.show) sections.push({
   html: `<section class="block" id="about"><div class="wrap">
     ${head("🏡", S.about.title)}
     <div class="about">
-      <div class="about-photo reveal"><img src="${esc(S.about.photo)}" alt=""></div>
+      <div class="about-photo reveal"><img class="arch" src="${esc(S.about.photo)}" alt=""></div>
       <div class="reveal">
         <h3>${esc(S.about.headline)}</h3>
         <p class="greet">${esc(S.about.greeting)}</p>
-        <p class="sign">— ${esc(S.about.sign)}</p>
+        <div class="sign-box">${S.about.director ? `<img class="about-director" src="${esc(S.about.director)}" alt="원장님">` : ""}<p class="sign">— ${esc(S.about.sign)}</p></div>
         <div class="highlights">${S.about.highlights.map((h) => `<div class="hl"><b>${esc(h.big)}</b><span>${esc(h.small)}</span></div>`).join("")}</div>
       </div>
     </div>

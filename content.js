@@ -64,6 +64,7 @@ const SITE = {
     show: true,
     title: "어린이집 소개",
     photo: "images/main-building-logo.webp",
+    director: "images/director.png",   // 원장님 일러스트 (빼려면 "" 로)
     headline: "자연이 놀이터가 되고,\n놀이가 배움이 되는 곳\n뜨란키즈어린이집입니다.",
     greeting:
       "안녕하세요. 아이들의 하루하루가 즐거운 놀이와 행복한 경험으로 채워지는 곳, 뜨란키즈어린이집입니다.\n\n" +

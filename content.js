@@ -79,6 +79,9 @@ const SITE = {
       { big: "공공형어린이집", small: "2017년 선정" },
       { big: "열린어린이집", small: "부모와 함께 열어가는 어린이집" },
     ],
+    // 소개 칸 오른쪽 아래 단추
+    moreText: "인스타그램에서 더 보기",
+    moreLink: "https://www.instagram.com/ddrankids/",   // 블로그·인스타 주소, 없으면 "" → 단추 숨김
   },
 
   /* ---------- 캐릭터 소개 (뜨라니) ---------- */
@@ -141,21 +144,32 @@ const SITE = {
   /* ---------- 오늘의 풍경 (활동 사진) ---------- */
   story: {
     show: true,
-    title: "오늘의 풍경",
+    title: "오늘의 풍경",   // 맨 위 메뉴에만 보이는 이름 (화면의 큰 제목은 아래 groups 의 title)
     // 사진을 더 넣고 싶으면 { photo: "...", text: "..." }, 한 줄을 복사해 붙이세요
     // 인스타그램 영상을 붙이려면 video: "릴스·게시물 주소" 를 넣으세요 (누르면 홈페이지 안에서 재생돼요)
     // photo 를 "" 로 비우면 사진 대신 icon 그림이 나와요
     // 예) { photo: "", icon: "🚒", text: "소방의 날, 소방관 선생님께 감사 편지", video: "https://www.instagram.com/reel/DfhLIhghsVf/" },
-    items: [
-      { photo: "images/story1.jpg", text: "이동안전체험차" },
-      { photo: "images/story2.jpg", text: "자연 속에서 찾은 글자" },
-      { photo: "images/story3.jpg", text: "숲에서 느껴보는 가을" },
-      { photo: "images/walk1.jpg", text: "장화 신고 숲으로 가는 길" },
-      { photo: "images/book3.jpg", text: "풍선과 함께 즐거운 몸놀이" },
-      { photo: "images/forest3.jpg", text: "나뭇잎을 높이 들고 찰칵!" },
+    // 사진을 다른 반으로 옮기려면 그 줄을 잘라서 다른 반의 items 안에 붙이세요
+    groups: [
+      {
+        icon: "🐣",
+        title: "영아반 오늘의 풍경",
+        items: [
+          { photo: "images/book3.jpg", text: "풍선과 함께 즐거운 몸놀이" },
+          { photo: "images/forest3.jpg", text: "나뭇잎을 높이 들고 찰칵!" },
+          { photo: "images/walk1.jpg", text: "장화 신고 숲으로 가는 길" },
+        ],
+      },
+      {
+        icon: "📷",
+        title: "유아반 오늘의 풍경",
+        items: [
+          { photo: "images/story1.jpg", text: "이동안전체험차" },
+          { photo: "images/story2.jpg", text: "자연 속에서 찾은 글자" },
+          { photo: "images/story3.jpg", text: "숲에서 느껴보는 가을" },
+        ],
+      },
     ],
-    moreText: "인스타그램에서 더 보기",
-    moreLink: "https://www.instagram.com/ddrankids/",   // 블로그·인스타 주소, 없으면 "" → 단추 숨김
   },
 
   /* ---------- 입학 안내 ---------- */

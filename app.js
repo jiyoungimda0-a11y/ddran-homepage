@@ -57,6 +57,7 @@ if (S.about.show) sections.push({
         <p class="greet">${esc(S.about.greeting)}</p>
         <div class="sign-box">${S.about.director ? `<img class="about-director" src="${esc(S.about.director)}" alt="원장님">` : ""}<p class="sign">— ${esc(S.about.sign)}</p></div>
         <div class="highlights">${S.about.highlights.map((h) => `<div class="hl"><b>${esc(h.big)}</b><span>${esc(h.small)}</span></div>`).join("")}</div>
+        ${S.about.moreLink ? `<div class="more"><a class="btn btn-main" href="${esc(S.about.moreLink)}" target="_blank" rel="noopener">${esc(S.about.moreText)} →</a></div>` : ""}
       </div>
     </div>
   </div></section>`,
@@ -111,8 +112,9 @@ if (S.routine.show) sections.push({
 if (S.story.show) sections.push({
   id: "story", menu: S.story.title,
   html: `<section class="block" id="story"><div class="wrap">
-    ${head("📷", S.story.title)}
-    <div class="stories">${S.story.items.map((it) => {
+    ${S.story.groups.map((g) => `<div class="story-group">
+    ${head(g.icon, g.title)}
+    <div class="stories">${g.items.map((it) => {
       const embed = instaEmbed(it.video);
       const media = it.photo
         ? `<img src="${esc(it.photo)}" alt="${esc(it.text)}">`
@@ -121,7 +123,7 @@ if (S.story.show) sections.push({
         <div class="story-media">${media}${embed ? `<span class="play" aria-hidden="true">▶</span>` : ""}</div>
         <p>${embed ? `<span class="v-tag">영상</span>` : ""}${esc(it.text)}</p></div>`;
     }).join("")}</div>
-    ${S.story.moreLink ? `<div class="more"><a class="btn btn-main" href="${esc(S.story.moreLink)}" target="_blank" rel="noopener">${esc(S.story.moreText)} →</a></div>` : ""}
+    </div>`).join("")}
   </div></section>`,
 });
 
